@@ -1,0 +1,18 @@
+CÓMO AGREGAR TUS FOTOS REALES AL ÁLBUM
+========================================
+
+1. Copia tus fotos (JPG, PNG o WEBP) dentro de esta carpeta:
+   public/photos/
+   Por ejemplo:
+   - public/photos/foto-01.jpg
+   - public/photos/foto-02.jpg
+   ...
+
+2. Abre el archivo:
+   src/config/albumPhotos.ts
+
+3. En cada elemento de ALBUM_PHOTOS, descomenta la línea `src` y pon el nombre de tu foto:
+   src: './photos/foto-01.jpg',
+
+4. También puedes cambiar el texto `caption`, la fecha `date`, o agregar más objetos al arreglo.
+   El álbum creará automáticamente nuevas páginas (4 fotos por página).

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1e090e" />
+    <title>Nuestra Historia — Un Cuento Para Ti</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=IM+Fell+English:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="scene-canvas" aria-label="Libro 3D interactivo"></canvas>
+
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+      <div class="preloader-card">
+        <div class="preloader-crest">✦</div>
+        <h1 class="preloader-title">Nuestra Historia</h1>
+        <p class="preloader-sub">Preparando nuestro cuento...</p>
+        <div class="preloader-bar-wrap">
+          <div id="preloader-bar" class="preloader-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Controls -->
+    <header id="top-hud" class="top-hud">
+      <button
+        id="btn-close-book"
+        class="hud-pill hidden"
+        type="button"
+        aria-label="Cerrar libro"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+        <span>Cerrar</span>
+      </button>
+
+      <div class="top-right-group">
+        <button
+          id="btn-replay-album"
+          class="hud-pill hidden"
+          type="button"
+          aria-label="Volver a pegar fotos"
+        >
+          <span>✦ Pegar de nuevo</span>
+        </button>
+
+        <button
+          id="btn-sound"
+          class="hud-icon-btn"
+          type="button"
+          aria-label="Activar o silenciar sonido"
+          title="Sonido"
+        >
+          <svg id="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Closed Cover Prompt -->
+    <div id="cover-prompt" class="cover-prompt">
+      <button id="btn-open-book" class="open-prompt-btn" type="button">
+        <span class="sparkle">✦</span>
+        <span>Toca el libro para abrirlo</span>
+        <span class="sparkle">✦</span>
+      </button>
+    </div>
+
+    <!-- Open Book Bottom Navigation -->
+    <nav id="bottom-hud" class="bottom-hud hidden" aria-label="Navegación de páginas">
+      <button id="btn-prev" class="nav-arrow-btn" type="button" aria-label="Página anterior">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+
+      <div class="page-indicator">
+        <span id="page-label" class="page-label">Página I</span>
+        <span id="swipe-hint" class="swipe-hint">Desliza para pasar de página</span>
+      </div>
+
+      <button id="btn-next" class="nav-arrow-btn" type="button" aria-label="Página siguiente">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Polaroid Lightbox Modal -->
+    <div id="photo-modal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-label="Detalle del recuerdo">
+      <div class="photo-modal-backdrop" id="photo-modal-backdrop"></div>
+      <div class="photo-modal-card">
+        <button id="photo-modal-close" class="photo-modal-close" type="button" aria-label="Cerrar foto">✕</button>
+        <div class="polaroid-frame">
+          <div id="polaroid-img-wrap" class="polaroid-img-wrap">
+            <img id="polaroid-img" src="" alt="" />
+            <div id="polaroid-placeholder" class="polaroid-placeholder hidden">
+              <span class="placeholder-heart">❦</span>
+              <span class="placeholder-note">Espacio para tu foto</span>
+            </div>
+          </div>
+          <p id="polaroid-caption" class="polaroid-caption"></p>
+          <p id="polaroid-date" class="polaroid-date"></p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

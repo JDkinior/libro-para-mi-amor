@@ -1,0 +1,415 @@
+:root {
+  --bg-dark: #16070b;
+  --burgundy: #521220;
+  --gold: #e6c37a;
+  --gold-soft: rgba(230, 195, 122, 0.35);
+  --cream: #f6eedc;
+  --glass-bg: rgba(28, 10, 14, 0.62);
+  --glass-border: rgba(230, 195, 122, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-dark);
+  color: var(--cream);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  touch-action: none;
+  user-select: none;
+}
+
+#scene-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Preloader */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #2d0c14 0%, #140508 75%);
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.preloader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-card {
+  text-align: center;
+  padding: 2rem 2.2rem;
+  max-width: 340px;
+  width: 86%;
+}
+
+.preloader-crest {
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+  animation: pulse-glow 2.2s ease-in-out infinite;
+}
+
+.preloader-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.55rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  margin-bottom: 0.45rem;
+}
+
+.preloader-sub {
+  font-style: italic;
+  font-size: 1.05rem;
+  color: rgba(246, 238, 220, 0.8);
+  margin-bottom: 1.25rem;
+}
+
+.preloader-bar-wrap {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(230, 195, 122, 0.16);
+  overflow: hidden;
+}
+
+.preloader-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #b88a44, var(--gold), #fff1c9);
+  transition: width 0.25s ease;
+}
+
+/* Top HUD */
+.top-hud {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.top-right-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.hud-pill,
+.hud-icon-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  color: var(--cream);
+  border-radius: 999px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.hud-pill {
+  padding: 7px 14px;
+}
+
+.hud-icon-btn {
+  width: 38px;
+  height: 38px;
+  justify-content: center;
+}
+
+.hud-pill:active,
+.hud-icon-btn:active {
+  transform: scale(0.95);
+}
+
+.hud-pill:hover,
+.hud-icon-btn:hover {
+  background: rgba(58, 16, 25, 0.78);
+  border-color: var(--gold);
+}
+
+/* Closed Cover Prompt */
+.cover-prompt {
+  position: fixed;
+  bottom: max(28px, calc(env(safe-area-inset-bottom) + 18px));
+  left: 0;
+  right: 0;
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.open-prompt-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: rgba(34, 10, 15, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(230, 195, 122, 0.45);
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  animation: float-prompt 2.8s ease-in-out infinite;
+}
+
+.open-prompt-btn .sparkle {
+  font-size: 0.9rem;
+}
+
+/* Bottom Navigation */
+.bottom-hud {
+  position: fixed;
+  bottom: max(16px, calc(env(safe-area-inset-bottom) + 10px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  max-width: calc(100vw - 24px);
+}
+
+.nav-arrow-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(230, 195, 122, 0.3);
+  background: rgba(82, 18, 32, 0.5);
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.16s ease, opacity 0.2s ease, background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.nav-arrow-btn:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.nav-arrow-btn:not(:disabled):active {
+  transform: scale(0.92);
+}
+
+.page-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 138px;
+  text-align: center;
+}
+
+.page-label {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.85rem;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+
+.swipe-hint {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: rgba(246, 238, 220, 0.7);
+  margin-top: 1px;
+}
+
+/* Polaroid Lightbox Modal */
+.photo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.photo-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 4, 6, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.photo-modal-card {
+  position: relative;
+  z-index: 1;
+  max-width: 360px;
+  width: 100%;
+  animation: pop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-modal-close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: #2b0b12;
+  color: var(--gold);
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.polaroid-frame {
+  background: #fcf8ef;
+  padding: 16px 16px 22px;
+  border-radius: 4px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+  color: #2d1e18;
+  text-align: center;
+}
+
+.polaroid-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(135deg, #f3e6cf 0%, #ead6b7 100%);
+  border: 1px solid rgba(90, 65, 45, 0.14);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.polaroid-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #7c5646;
+  padding: 20px;
+}
+
+.placeholder-heart {
+  font-size: 2.5rem;
+  color: #8f2d3e;
+}
+
+.placeholder-note {
+  font-family: 'Caveat', cursive;
+  font-size: 1.35rem;
+}
+
+.polaroid-caption {
+  font-family: 'Caveat', cursive;
+  font-size: 1.65rem;
+  line-height: 1.15;
+  color: #2a1813;
+  margin-top: 14px;
+}
+
+.polaroid-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: #7a6055;
+  margin-top: 4px;
+}
+
+@keyframes float-prompt {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (max-width: 420px) {
+  .bottom-hud {
+    gap: 10px;
+    padding: 6px 10px;
+  }
+
+  .page-indicator {
+    min-width: 118px;
+  }
+}
